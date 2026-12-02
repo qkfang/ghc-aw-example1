@@ -57,6 +57,10 @@ safe-outputs:
     max: 1
 
 timeout-minutes: 40
+
+# Give each run its own job-level concurrency slot (runs are still serialized per ref).
+concurrency:
+  job-discriminator: ${{ github.run_id }}
 ---
 
 # AI Governance Register Compliance Scan
