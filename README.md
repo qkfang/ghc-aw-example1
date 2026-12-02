@@ -51,6 +51,10 @@ The agent never gets write access: it only proposes an issue, which gh-aw's
 4. Register the chatbot in `governance/ai-register.yml`, push, and the next run should
    report nothing (`noop`).
 
+If `gh aw run` fails with *"Cannot trigger a 'workflow_dispatch' on a disabled workflow"*,
+GitHub has disabled the workflow (in public repositories it disables scheduled workflows
+after 60 days without repository activity). Re-enable it with `gh aw enable ai-governance-scan`.
+
 ### Scanning the whole organisation
 
 The default `GITHUB_TOKEN` can only read this repository. For `scope = org`:
@@ -105,6 +109,10 @@ is enabled by default.
 After changing `.github/workflows/ai-governance-scan.md`, recompile:
 
 ```bash
-gh extension install github/gh-aw   # once
+gh extension install github/gh-aw   # once; keep it current with: gh extension upgrade gh-aw
 gh aw compile ai-governance-scan
 ```
+
+`gh aw run` recompiles the lock file with your local gh-aw before dispatching, so keep gh-aw
+up to date and don't commit a lock file downgraded by an older (for example pinned) version –
+one compiled by gh-aw v0.72.1 no longer runs on current runners.
